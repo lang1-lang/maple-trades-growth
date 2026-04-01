@@ -1,92 +1,84 @@
-# .cursorrules — Maple Grounds Co. (Landscaping)
-# These rules are NON-NEGOTIABLE. Every agent must follow them exactly.
+# .cursorrules — Maple Grounds Co.
+# Follow every rule exactly. No exceptions.
 
 ## Identity
 - Company: **Maple Grounds Co.**
 - Industry: Residential & commercial landscaping
 - Location: Newmarket, Aurora, Bradford — York Region, Ontario
-- Stack: Next.js 14 (App Router), Tailwind CSS, shadcn/ui, Framer Motion
+- Stack: Next.js 14 (App Router), Tailwind CSS, shadcn/ui, Framer Motion, lucide-react
 - Deploy target: Vercel
 
 ---
 
-## 1. CODE QUALITY — Zero Spaghetti
+## 1. DESIGN PHILOSOPHY — Photo-Forward, Human-Made
 
-### File size limits
-- No component file over 200 lines. If it exceeds 150, consider splitting.
-- No page file over 300 lines. Data arrays (services, reviews) go in `/lib/` files.
-- Every component gets its OWN file. No exporting 3 components from one file.
+> This site must feel like a premium agency built it for a real landscaping company.
+> Real photos do the heavy lifting. Large, immersive images — not decorative patterns.
+> Think: confident typography + beautiful photography + clean structure.
+> It should NEVER look like a SaaS landing page, AI template, or developer portfolio.
+
+### Key Principles
+1. **PHOTO-FORWARD** — Use Unsplash stock landscape/environment photos everywhere. Photos sell. Placeholders don't.
+2. **CLEAN GRIDS** — Uniform 3-column or 2-column layouts. Never asymmetric/bento grids.
+3. **GENEROUS SPACING** — Luxury = breathing room. Sections: py-20 md:py-28. Card gaps: gap-6.
+4. **ONE ACCENT** — Gold (#C8963E) used sparingly: buttons, stats, icons, section labels. NOT splashed on everything.
+5. **DARK/LIGHT RHYTHM** — Alternate dark sections (primary-dark) with cream sections (background). Never two of the same in a row.
+
+---
+
+## 2. CODE QUALITY
+
+### File Limits
+- Component files: max 200 lines (split at 150)
+- Page files: max 300 lines (data arrays go in /lib/)
+- One component per file
 
 ### Naming
-- Components: PascalCase (`HeroSection.jsx`, `ProjectCard.jsx`)
-- Pages: `page.js` (Next.js convention)
-- Data files: camelCase (`services.js`, `projects.js`, `testimonials.js`)
-- CSS utilities in `globals.css`, design tokens in `tailwind.config.js` — nowhere else.
+- Components: PascalCase (HeroSub.jsx, ProjectCard.jsx)
+- Pages: page.js (Next.js convention)
+- Data: camelCase (services.js, projects.js)
 
 ### Structure
 ```
 app/
-  layout.js
-  page.js              # Homepage
-  globals.css
-  about/page.js
-  contact/page.js
-  services/page.js
-  services/[slug]/page.js
-  portfolio/page.js
-  blog/page.js
-  blog/[slug]/page.js
-  locations/[slug]/page.js
+  layout.js, page.js, globals.css
+  about/page.js, contact/page.js
+  services/page.js, portfolio/page.js
 components/
-  layout/              # Nav.jsx, Footer.jsx, SectionWrapper.jsx
-  ui/                  # Button.jsx, Badge.jsx, SectionLabel.jsx (shadcn-extended)
-  sections/            # HeroHome.jsx, ServicesGrid.jsx, ProjectGallery.jsx, etc.
-  cards/               # ServiceCard.jsx, ProjectCard.jsx, TestimonialCard.jsx, TeamCard.jsx
-  icons/               # All custom SVG icon components
+  layout/    Nav.jsx, Footer.jsx, SectionWrapper.jsx
+  ui/        Button.jsx, SectionLabel.jsx
+  sections/  HeroHome.jsx, HeroSub.jsx, ServicesGrid.jsx, etc.
+  cards/     ServiceCard.jsx, ProjectCard.jsx, TestimonialCard.jsx, TeamCard.jsx
 lib/
-  services.js          # Service data arrays
-  projects.js          # Portfolio project data
-  testimonials.js      # Review data
-  team.js              # Team member data
-  locations.js         # Location page data
-  metadata.js          # Shared SEO helpers
-public/
-  images/              # All images organized by section
+  services.js, projects.js, testimonials.js, team.js
+  metadata.js, photos.js, utils.js
 ```
 
 ### Imports
-- Absolute imports via `@/` alias (jsconfig.json paths)
-- Group imports: React → Next → third-party → local components → local lib
-- Never import from `../../../` — always `@/components/...` or `@/lib/...`
+- Always `@/` alias. Never `../../..`
+- Order: React → Next → third-party → local components → local lib
 
-### No shortcuts
-- Every component must have a clear single responsibility
-- No inline styles. No `style={{}}` except for truly dynamic values (clip-path, backgroundImage from data)
-- No hardcoded colors — always Tailwind tokens
-- No `any` types if using TypeScript
-- Every image placeholder must use the `.img-placeholder` utility, never a bare gray div
+### Rules
+- No inline styles except dynamic values (backgroundImage from data)
+- No hardcoded hex in JSX — always Tailwind token classes
+- No emoji anywhere in rendered UI
+- Escape apostrophes in JSX with `&apos;`
 
 ---
 
-## 2. DESIGN SYSTEM — "Expensive" UI Standards
+## 3. DESIGN SYSTEM
 
-### The Prime Directive
-> This site must look like it was built by a $15K agency for a real landscaping company.
-> It must NOT look like a SaaS landing page, a generic template, or AI-generated output.
-> Every pixel must feel intentional, earthy, and grounded.
-
-### Color Palette
+### Colors (defined in tailwind.config.js)
 ```
-Primary:       #1B4332  (deep forest green)
+Primary:       #1B4332  (forest green — nav, footer, accents)
 Primary light: #2D6A4F  (moss)
-Primary dark:  #0B2920  (near-black green)
-Accent:        #C8963E  (warm gold/amber — like sunlight on stone)
+Primary dark:  #0B2920  (near-black green — hero, dark sections)
+Accent:        #C8963E  (warm gold — buttons, stats, icons ONLY)
 Accent hover:  #D4A84A
-Accent dark:   rgba(200,150,62,0.12)
-Background:    #FAF9F6  (warm cream — NOT pure white)
+Background:    #FAF9F6  (warm cream — never pure white)
 Background alt:#F0EDE6  (slightly darker cream)
-Surface:       #FFFFFF  (cards, inputs)
-Text:          #1C1C1C  (near-black)
+Surface:       #FFFFFF  (cards, form inputs)
+Text:          #1C1C1C
 Text secondary:#4A4A4A
 Text muted:    #7A7A7A
 Text on dark:  rgba(255,255,255,0.92)
@@ -95,68 +87,34 @@ Border:        #E2DFD6
 ```
 
 ### Typography
-- Headings: `DM Serif Display` weight 400 (elegant, editorial, NOT tech)
-- Body: `Inter` weights 400, 500
-- Load via `next/font/google`
-- Scale: 14/16/18/20/24/32/40/48/64px — do not invent sizes
-- Headings always use `font-heading`, body always `font-body`
-- Hero h1: 56-72px. Section h2: 36-48px. Card h3: 20-24px.
+- Headings: **DM Serif Display** weight 400 (via next/font/google, class: font-heading)
+- Body: **Inter** weights 400–700 (via next/font/google, class: font-body)
+- Hero h1: text-4xl md:text-5xl lg:text-6xl (48–60px)
+- Section h2: text-4xl md:text-5xl (36–48px)
+- Card h3: text-xl (20px)
+- Body: text-base (16px), text-sm (14px)
 
-### Buttons — THE RENOVIX STANDARD
-> Buttons must feel PHYSICAL. They have weight, depth, and respond to touch.
-> Never flat. Never default. Every button looks hand-designed.
+### Icons
+- **lucide-react** for ALL icons. Never hand-roll SVGs.
+- `import { Leaf, Phone, ArrowRight } from "lucide-react"`
+- Default: `className="size-5"` with `currentColor`
+- Common: Leaf, Hammer, Flower2, Snowflake, Droplets, Sun, Clock, Shield, Star, CheckCircle, Phone, Mail, MapPin, ArrowRight, Camera, Menu, X, ChevronDown
 
-```css
-/* Primary CTA — the "Get a Free Quote" button */
-.btn-primary {
-  background: linear-gradient(180deg, #D4A84A 0%, #C8963E 100%);
-  color: #1C1C1C;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.02em;
-  padding: 16px 32px;          /* chunky — not thin/wimpy */
-  border-radius: 10px;          /* NOT pill, NOT square */
-  border: 1px solid rgba(255,255,255,0.15);  /* subtle inner glow */
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.2) inset,   /* top highlight */
-    0 4px 12px rgba(200,150,62,0.25),        /* color bleed glow */
-    0 2px 4px rgba(0,0,0,0.08);              /* grounding shadow */
-  transition: all 0.2s ease;
-}
-.btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.25) inset,
-    0 8px 24px rgba(200,150,62,0.30),
-    0 4px 8px rgba(0,0,0,0.10);
-  filter: brightness(1.05);
-}
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow:
-    0 1px 0 rgba(255,255,255,0.1) inset,
-    0 2px 6px rgba(200,150,62,0.15),
-    0 1px 2px rgba(0,0,0,0.08);
-}
+### Buttons (defined in globals.css)
+- **btn-primary**: Gold gradient, py-4 px-8, rounded-[10px], multi-shadow, hover translateY(-2px)
+- **btn-secondary**: Transparent bg, 2px border, py-3.5 px-7, rounded-[10px], hover lift
+- Use `<Button>` component from `@/components/ui/Button.jsx` (wraps Link or button)
+- ONE primary CTA per section max
+- ArrowRight icon inside primary buttons
 
-/* Secondary/outline button */
-.btn-secondary {
-  background: transparent;
-  color: currentColor;
-  font-weight: 600;
-  padding: 14px 28px;
-  border-radius: 10px;
-  border: 2px solid currentColor;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  transition: all 0.2s ease;
-}
-.btn-secondary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
-}
-```
+### Cards
+- **Service cards**: Photo top (next/image), content below. shadow-card, rounded-2xl, card-lift
+- **Project cards**: Full-bleed photo with gradient overlay, text at bottom. shadow-image, rounded-2xl
+- **Testimonial cards**: White bg, stars, quote, avatar. shadow-card, rounded-2xl, card-lift
+- ALL cards: hover lift effect via `.card-lift` class
+- NO colored side borders, NO emoji, NO icon-only cards
 
-### Shadows — Depth System
+### Shadows (in tailwind.config.js)
 ```
 shadow-card:       0 2px 8px rgba(0,0,0,0.04), 0 8px 32px rgba(0,0,0,0.06)
 shadow-card-hover: 0 8px 40px rgba(0,0,0,0.10)
@@ -164,77 +122,119 @@ shadow-nav:        0 1px 0 rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.06)
 shadow-image:      0 8px 30px rgba(0,0,0,0.15)
 ```
 
-### Cards
-- **Project cards**: Full-bleed image with gradient overlay and text at bottom. NOT white boxes.
-- **Service cards**: Image top half (img-placeholder), content bottom half, left border accent.
-- **Testimonial cards**: White bg, large decorative quote mark, star icons, avatar initials.
-- ALL cards: `rounded-2xl shadow-card`, hover lift via `.card-lift` class.
-- NEVER use plain bordered white rectangles with emoji.
-
-### Images & Placeholders
-Every image placeholder must use `.img-placeholder` (dark diagonal pattern).
-For hero/gallery sections, placeholders should be taller and include a subtle
-camera icon (`IconImage`) centered with "Photo coming soon" text in text-muted-dark.
-This signals to the client that real photos belong here.
-
 ### Spacing
-- Section padding: `py-20 md:py-28` (generous, not cramped)
-- Card gaps: `gap-6` or `gap-8`
-- Between sections: natural flow, no awkward whitespace
-- Max content width: `max-w-[1200px]`
+- Section padding: `py-20 md:py-28`
+- Card gaps: `gap-6`
+- Content max-width: `max-w-content` (1200px)
 - Horizontal padding: `px-6 md:px-8`
-
-### Motion (Framer Motion)
-- Page elements: fade-in-up on scroll (y:30 -> 0, opacity 0->1, duration 0.5s)
-- Cards: stagger children by 0.1s
-- Buttons: use CSS transitions only (no Framer needed)
-- Hero text: fade in with slight delay cascade
-- NEVER: bouncing, spinning, excessive parallax, or anything that screams "animation library demo"
-- RULE: if the animation draws attention to itself, it's too much. It should feel like breathing.
-
-### Forbidden Patterns
-- No emoji anywhere in rendered UI
-- No generic stock-photo-style gray placeholder boxes
-- No border-only cards (must have shadow)
-- No `rounded-[6px]` buttons (too generic/SaaS)
-- No glow effects, blur orbs, or gradient mesh backgrounds
-- No "glassmorphism" or frosted glass
-- No tech-startup color schemes (purple, neon, electric blue)
-- No perfectly symmetric 3x3 grids everywhere (vary layouts)
+- Between heading and content: `mt-4` to `mt-6`
 
 ---
 
-## 3. COMPONENT LIBRARIES
+## 4. PHOTOS — THE MOST IMPORTANT THING
 
-### shadcn/ui
-Use for: Form inputs, select dropdowns, dialog/modal, accordion, tabs, toast notifications.
-Always install via `npx shadcn@latest add [component]`.
-Override default styles to match our design tokens (colors, radius, fonts).
+### Strategy
+Real (stock) photos are what separate this from looking AI-generated. Every image area must have a real landscape photo.
 
-### Framer Motion
-Use for: Scroll-triggered fade-in animations, section entrance effects, image reveals.
-Keep it subtle. Use `whileInView` with `viewport={{ once: true }}`.
+### Implementation
+- Use `next/image` with Unsplash URLs (remote patterns configured in next.config.mjs)
+- Photo URLs stored in `lib/photos.js` organized by category
+- All images: `fill` or explicit `width/height`, `className="object-cover"`, `sizes` prop set
+- Photo aspect ratios: Hero 16/9, Service 4/3, Project 16/9 or 3/2, Team 1/1
 
-### Custom components (build from scratch)
-- Navigation (too unique to use a library)
-- Hero sections (custom per-page)
-- Project/service cards (our specific design)
-- Footer (custom layout)
-- Gallery grid (custom bento layout)
+### What to Photograph
+- **Heroes**: Lush lawns, finished patios, garden pathways, outdoor living spaces at golden hour
+- **Services**: Specific to each service (mowing stripes, stone work, flower beds, irrigation, path lights)
+- **Projects**: Completed landscape transformations, backyard reveals, curb appeal shots
+- **About/Team**: Professional outdoor work scenes, equipment, manicured properties
+- **NEVER**: Generic stock workers posing, office interiors, clip art, AI-generated images
 
----
-
-## 4. GIT & WORKFLOW
-- Commit after each phase completion
-- Commit messages: `feat(phase-X): description`
-- Never commit broken builds
-- Run `npm run build` before every commit — zero errors required
+### Fallback
+If a photo URL breaks: use `.img-placeholder` class (dark bg with diagonal pattern) + Camera icon + "Photo coming soon" text centered.
 
 ---
 
-## 5. SEO & PERFORMANCE
-- Every page has a unique `metadata` export with title + description
-- All images use `next/image` when real photos are added
-- Lazy load below-fold sections
-- Schema.org LocalBusiness JSON-LD on every page
-- Core Web Vitals: LCP < 2.5s, CLS < 0.1
+## 5. SECTION COMPOSITION
+
+### Layout Rules
+- Services: `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` — uniform, same-size cards
+- Projects: `grid-cols-1 md:grid-cols-3` — uniform photo cards
+- Testimonials: `grid-cols-1 md:grid-cols-3` — uniform review cards
+- Two-column: `grid-cols-1 lg:grid-cols-2 gap-12` for text + image pairs
+- Centered: `max-w-[720px] mx-auto` for forms, blog content
+- Mobile: always single column
+
+### Section Labels
+- Component: `<SectionLabel>` from `@/components/ui/SectionLabel.jsx`
+- Pill shape: rounded-full, bg-primary/10, text-primary, uppercase, tracking-widest, text-xs
+- On dark sections: `className="border border-white/10 bg-white/10 text-white"`
+- Always above the H2 heading
+
+### Dark Section Pattern
+```jsx
+<section className="bg-primary-dark py-20 md:py-28">
+  <div className="mx-auto max-w-content px-6 md:px-8">
+    {/* Content with text-white, text-text-on-dark, text-text-muted-dark */}
+  </div>
+</section>
+```
+
+### Light Section Pattern
+```jsx
+<section className="bg-background py-20 md:py-28">
+  <div className="mx-auto max-w-content px-6 md:px-8">
+    {/* Content with text-text, text-text-secondary */}
+  </div>
+</section>
+```
+
+---
+
+## 6. MOTION (Framer Motion)
+- Sections: fade-in-up on scroll — `initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}`
+- Card grids: stagger children by 0.1s
+- Hero: cascade delays (0.1, 0.2, 0.3, 0.4s)
+- Buttons: CSS transitions ONLY (no Framer)
+- NEVER: bouncing, spinning, parallax, carousels, scroll-jacking
+
+---
+
+## 7. EXISTING COMPONENTS — REUSE THESE
+
+| Component | Path | Usage |
+|-----------|------|-------|
+| Button | @/components/ui/Button.jsx | `<Button href="/contact" variant="primary" arrow>CTA</Button>` |
+| SectionLabel | @/components/ui/SectionLabel.jsx | `<SectionLabel>Label Text</SectionLabel>` |
+| SectionWrapper | @/components/layout/SectionWrapper.jsx | `<SectionWrapper dark>content</SectionWrapper>` |
+| Nav | @/components/layout/Nav.jsx | Already in layout.js |
+| Footer | @/components/layout/Footer.jsx | Already in layout.js |
+| ServiceCard | @/components/cards/ServiceCard.jsx | `<ServiceCard service={obj} />` |
+| ProjectCard | @/components/cards/ProjectCard.jsx | `<ProjectCard project={obj} />` |
+| TestimonialCard | @/components/cards/TestimonialCard.jsx | `<TestimonialCard testimonial={obj} />` |
+
+---
+
+## 8. FORBIDDEN — NEVER BUILD THESE
+- Bento grids / asymmetric card layouts
+- Glassmorphism / frosted glass
+- Gradient mesh or noise backgrounds
+- Animated gradient text
+- Multiple accent colours
+- Cards with coloured left/top borders as the only design
+- Icon-only rows without supporting text
+- Parallax or scroll-jacking
+- Carousels or sliders (use static grids)
+- Modals / popups
+- Countdown timers or fake urgency
+- Generic gray placeholder boxes (use real photos or img-placeholder)
+- Pure white (#fff) as page background (use #FAF9F6)
+
+---
+
+## 9. BUILD & QUALITY
+- Run `npm run build` after every phase — zero errors required
+- Every page: unique `metadata` export (title + description)
+- All images: `next/image` with proper `sizes` and `alt` text
+- Phone number: (905) 555-0234 everywhere
+- All data in `/lib/` files — never inline in pages
+- Responsive: verify at 375px, 768px, 1280px

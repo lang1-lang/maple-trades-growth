@@ -1,501 +1,510 @@
 # Master Plan — Maple Grounds Co.
 
-**Company**: Maple Grounds Co. — Residential & commercial landscaping, York Region ON
-**Stack**: Next.js 14 (App Router) + Tailwind CSS + shadcn/ui + Framer Motion
-**Pages**: 14 total (homepage, 6 services, about, contact, portfolio, blog index, blog post, 3 locations)
+**5 pages**: Homepage (DONE), Services, Portfolio, About, Contact
+**Stack**: Next.js 14 (App Router) + Tailwind CSS + shadcn/ui + Framer Motion + lucide-react
 
-> **CRITICAL RULE**: Do NOT start the next phase until the previous phase is explicitly approved.
-> After each phase, run `npm run build` and confirm zero errors before requesting approval.
-
----
-
-## Sitemap & Content Architecture
-
-| Page | Route | Purpose |
-|------|-------|---------|
-| Homepage | `/` | Hero, services overview, project gallery, testimonials, CTA |
-| Services Hub | `/services` | All 6 services grid + how-it-works + FAQ |
-| Lawn Care | `/services/lawn-care` | Detail page |
-| Hardscaping | `/services/hardscaping` | Detail page |
-| Garden Design | `/services/garden-design` | Detail page |
-| Seasonal Cleanup | `/services/seasonal-cleanup` | Detail page |
-| Irrigation | `/services/irrigation-systems` | Detail page |
-| Landscape Lighting | `/services/landscape-lighting` | Detail page |
-| Portfolio | `/portfolio` | Project gallery with filterable categories |
-| About | `/about` | Story, team, values, stats |
-| Contact | `/contact` | Form + info card |
-| Blog Index | `/blog` | Article cards |
-| Blog Post | `/blog/[slug]` | Individual article |
-| Newmarket | `/locations/newmarket` | Local SEO page |
-| Aurora | `/locations/aurora` | Local SEO page |
-| Bradford | `/locations/bradford` | Local SEO page |
+> **RULE**: Do NOT start the next phase until the previous phase is approved.
+> After each phase, run `npm run build` — zero errors required.
 
 ---
 
-## Phase 0 — Project Scaffold
+## Phase 1 — Photo Infrastructure & Shared Components
 
 ### What to do
-Set up a fresh Next.js 14 project (or refactor the existing one). Install dependencies, configure Tailwind with our design tokens, set up fonts, folder structure, and path aliases.
+Set up Unsplash image support, create a curated photo library, build the reusable sub-page hero, and update the homepage to use real photos instead of placeholders.
 
 ### Agent Prompt
 ```
-You are building a landscaping company website for "Maple Grounds Co." in Newmarket, Ontario.
+READ .cursorrules before starting. Phase 1: Photo infrastructure and shared components.
 
-READ .cursorrules first — follow every rule exactly.
+TASK 1: Update next.config.mjs to allow Unsplash images:
 
-PHASE 0 TASKS:
-1. Initialize Next.js 14 with App Router (or clean the existing project — remove all plumbing content)
-2. Install dependencies: tailwindcss, framer-motion, @shadcn/ui (init with: npx shadcn@latest init)
-3. Install shadcn components: button, input, select, textarea, accordion, badge
-4. Configure tailwind.config.js with these EXACT design tokens from .cursorrules:
-   - All colors (primary, accent, background, text, border — see .cursorrules section 2)
-   - Font families: heading = "DM Serif Display", body = "Inter"
-   - Shadows: card, card-hover, nav, image (exact values in .cursorrules)
-   - Border radius: 2xl = 20px (keep Tailwind defaults for the rest)
-   - Max-width: content = 1200px
-5. Set up next/font/google for DM Serif Display (weight 400) and Inter (weights 400, 500, 600, 700)
-6. Configure jsconfig.json with "@/*" path alias pointing to project root
-7. Create the folder structure from .cursorrules section 1 (components/layout, components/ui, components/sections, components/cards, components/icons, lib/)
-8. Write globals.css with:
-   - Tailwind directives
-   - body { color and background from tokens }
-   - .card-lift transition + hover transform
-   - .arrow-nudge transition + group-hover transform
-   - .img-placeholder (dark bg with diagonal amber pattern — see .cursorrules)
-   - .btn-primary and .btn-secondary classes (exact CSS from .cursorrules section 2 "Buttons")
-9. Create a minimal app/layout.js that wraps children with font variables and metadata
-10. Create a blank app/page.js that just renders <main>Maple Grounds Co.</main>
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
+};
+export default nextConfig;
 
-Run `npm run build` and confirm zero errors. Do NOT proceed further.
+TASK 2: Create lib/photos.js with curated Unsplash URLs.
+
+Search Unsplash for high-quality landscape/outdoor photos and create this file:
+
+export const photos = {
+  hero: {
+    home: "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1920&q=80&fit=crop",
+    services: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1920&q=80&fit=crop",
+    portfolio: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&q=80&fit=crop",
+    about: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1920&q=80&fit=crop",
+    contact: "https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?w=1920&q=80&fit=crop",
+  },
+  services: {
+    "lawn-care": "https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?w=800&q=80&fit=crop",
+    "hardscaping": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80&fit=crop",
+    "garden-design": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&fit=crop",
+    "seasonal-cleanup": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&fit=crop",
+    "irrigation-systems": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&fit=crop",
+    "landscape-lighting": "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&fit=crop",
+  },
+  projects: [
+    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=1200&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=800&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1598902108854-8ea0baef67b3?w=800&q=80&fit=crop",
+  ],
+  team: [
+    "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80&fit=crop",
+    "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80&fit=crop",
+  ],
+  footer: [
+    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=200&q=60&fit=crop",
+    "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=200&q=60&fit=crop",
+    "https://images.unsplash.com/photo-1558904541-efa843a96f01?w=200&q=60&fit=crop",
+    "https://images.unsplash.com/photo-1560749003-f4b1e17e2dff?w=200&q=60&fit=crop",
+    "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&q=60&fit=crop",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=200&q=60&fit=crop",
+  ],
+};
+
+IMPORTANT: Test each URL in your browser. If any 404, replace it with a working
+Unsplash landscape/garden/outdoor photo. Search terms to use:
+- "landscaping backyard patio" for projects/hero
+- "green lawn mowing" for lawn care
+- "stone patio outdoor" for hardscaping
+- "flower garden design" for garden design
+- "landscape lighting night" for lighting
+- "sprinkler irrigation lawn" for irrigation
+
+TASK 3: Create components/sections/HeroSub.jsx — reusable sub-page hero:
+
+"use client";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import SectionLabel from "@/components/ui/SectionLabel";
+
+export default function HeroSub({ title, subtitle, label, image }) {
+  return (
+    <section className="relative flex min-h-[50vh] items-end bg-primary-dark">
+      {image ? (
+        <Image
+          src={image}
+          alt=""
+          fill
+          className="object-cover"
+          sizes="100vw"
+          priority
+        />
+      ) : (
+        <div className="absolute inset-0 img-placeholder" aria-hidden />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/90 via-primary-dark/50 to-primary-dark/30" aria-hidden />
+      <div className="relative mx-auto w-full max-w-content px-6 pb-16 pt-32 md:px-8 md:pb-20">
+        {label && (
+          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+            <SectionLabel className="border border-white/10 bg-white/10 text-white">
+              {label}
+            </SectionLabel>
+          </motion.div>
+        )}
+        <motion.h1
+          className="mt-4 font-heading text-4xl text-white md:text-5xl lg:text-6xl"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          {title}
+        </motion.h1>
+        {subtitle && (
+          <motion.p
+            className="mt-4 max-w-2xl font-body text-lg text-text-muted-dark"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            {subtitle}
+          </motion.p>
+        )}
+      </div>
+    </section>
+  );
+}
+
+TASK 4: Update the homepage components to use real photos.
+
+Update ServiceCard.jsx — replace the img-placeholder div with next/image:
+- Import Image from "next/image" and photos from "@/lib/photos"
+- In the image area: if photos.services[service.slug] exists, render
+  <Image src={photos.services[service.slug]} alt={service.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+  Otherwise keep the img-placeholder fallback with Camera icon.
+
+Update ProjectCard.jsx — same approach:
+- Use photos.projects[index] as src (pass index as prop or use project.id - 1)
+- Keep the gradient overlay and text at bottom
+
+Update Footer.jsx — replace the img-placeholder grid with real photos:
+- Import Image from "next/image" and photos from "@/lib/photos"
+- Map over photos.footer array, render <Image> in each grid cell
+
+Update HeroHome.jsx — add a background photo:
+- Import Image from "next/image" and photos from "@/lib/photos"
+- Replace the img-placeholder div with:
+  <Image src={photos.hero.home} alt="" fill className="object-cover" sizes="100vw" priority />
+
+Run `npm run build` — zero errors.
 ```
 
 ---
 
-## Phase 1 — Design System Components
+## Phase 2 — Services Hub Page
 
 ### What to do
-Build the reusable atoms and molecules: Button, icons, badges, section wrapper, nav, footer. These are the building blocks every page will use.
+Build the services hub page with all 6 services, a "How It Works" process section, FAQs, and CTA.
 
 ### Agent Prompt
 ```
-READ .cursorrules before starting. You are in Phase 1 of the Maple Grounds Co. build.
+READ .cursorrules before starting. Phase 2: Services hub page.
 
-BUILD THESE COMPONENTS (one file each, under 200 lines):
+Create app/services/page.js with these sections in order:
 
-1. components/icons/index.jsx
-   - 20 inline SVG icons (24px, stroke-based, currentColor):
-     Leaf, Tree, Sun, Droplet, Shovel, Fence, LampFloor, Snowflake,
-     Clock, DollarSign, Shield, Star (filled), ChevronDown, X, Check,
-     Phone, Mail, MapPin, ArrowRight, Camera
-   - Each is a named export. Use a shared defaults object for common SVG attrs.
+SECTION 1 — HeroSub
+- Import HeroSub from @/components/sections/HeroSub
+- Import photos from @/lib/photos
+- Props: title="Our Services", subtitle="Everything your property needs — from weekly maintenance to full landscape transformations.", label="What We Do", image={photos.hero.services}
 
-2. components/ui/Button.jsx
-   - Wraps a <button> or <Link> (accepts `href` prop to switch)
-   - Variants: "primary" (uses .btn-primary class), "secondary" (uses .btn-secondary class)
-   - Sizes: "default" (py-4 px-8), "sm" (py-3 px-6), "lg" (py-5 px-10)
-   - Always renders children + optional IconArrowRight when `arrow` prop is true
-   - Uses forwardRef. Clean, composable.
+SECTION 2 — Services Grid (reuse from homepage)
+- Import ServicesGrid from @/components/sections/ServicesGrid
+- Renders the same 6-card grid
 
-3. components/ui/SectionLabel.jsx
-   - Pill badge: rounded-full, bg-primary/10, text-primary, uppercase, tracking-widest, text-xs, font-semibold, px-4 py-1.5
-   - Just wraps children text.
+SECTION 3 — How It Works (dark section)
+- Create components/sections/HowItWorks.jsx ("use client")
+- Dark bg (bg-primary-dark), centered content
+- SectionLabel: "Our Process" (dark variant: border border-white/10 bg-white/10 text-white)
+- H2: "How It Works" (text-white)
+- 3 steps in a 3-column grid (grid-cols-1 md:grid-cols-3 gap-8)
+  Step 1: number "01" in accent color (font-heading text-5xl text-accent), title "Book a Consultation", description "Walk your property with our team. We'll discuss your goals, assess the space, and outline a plan."
+  Step 2: "02", "We Design & Quote", "Receive a detailed proposal with clear pricing, timeline, and material specs — no surprises."
+  Step 3: "03", "We Build It", "Our crew handles everything. You get progress updates and a final walkthrough before we wrap up."
+- Each step: number at top, h3 title (text-white font-heading text-xl), p description (text-text-muted-dark text-sm)
+- Use Framer Motion stagger on the 3 steps
 
-4. components/ui/Badge.jsx
-   - Small inline badge for trust indicators (e.g., "Licensed & Insured")
-   - Circular icon left + text right, subtle bg, small text
+SECTION 4 — FAQ
+- Create components/sections/FaqSection.jsx ("use client")
+- Light bg (bg-background-alt)
+- SectionLabel: "FAQ", H2: "Common Questions"
+- Use shadcn Accordion component (already installed at @/components/ui/accordion)
+- 6 questions with answers about landscaping services:
+  1. "How much does landscaping cost?" — "Every property is different. We provide free, detailed estimates..."
+  2. "Do you offer maintenance plans?" — "Yes. Weekly, bi-weekly, and seasonal packages..."
+  3. "Are you licensed and insured?" — "Absolutely. We carry full liability insurance..."
+  4. "What areas do you serve?" — "Newmarket, Aurora, Bradford, King City..."
+  5. "How long does a typical project take?" — "Lawn care: same day. Hardscaping: 1-3 weeks..."
+  6. "When should I start planning my landscaping project?" — "Ideally in early spring..."
+- Style the accordion items:
+  - Trigger: font-body text-base font-semibold text-text, py-4, border-b border-border
+  - Content: font-body text-sm text-text-secondary leading-relaxed, pt-2 pb-4
+  - ChevronDown icon from lucide-react that rotates on open
 
-5. components/layout/SectionWrapper.jsx
-   - Props: children, className, dark (bool), id, noPadding (bool)
-   - When dark: bg-primary-dark text-on-dark
-   - Default padding: py-20 md:py-28, max-w-[1200px] mx-auto px-6 md:px-8
+SECTION 5 — CTA
+- Import CtaSection from @/components/sections/CtaSection
 
-6. components/layout/Nav.jsx ("use client")
-   - Sticky, transparent initially → gets bg + shadow-nav on scroll (useEffect scrollY > 10)
-   - Logo: "Maple Grounds" in font-heading + leaf icon in accent color
-   - Desktop links: Home, Services, Portfolio, About, Contact
-   - CTA button: "Free Estimate" — btn-primary style
-   - Mobile: hamburger → slide-in overlay with X close icon
-   - Mobile menu transitions with CSS translate-x (not instant appear/disappear)
+PAGE METADATA:
+export const metadata = {
+  title: "Landscaping Services | Maple Grounds Co.",
+  description: "Lawn care, hardscaping, garden design, irrigation, landscape lighting, and seasonal cleanup in York Region, Ontario.",
+};
 
-7. components/layout/Footer.jsx
-   - Dark bg (#0B2920)
-   - 4 columns: Brand+description, Services links, Areas links, Contact info
-   - Phone number prominent (text-2xl) with Phone icon
-   - Email with Mail icon
-   - Column headings get small accent underline
-   - Copyright with dynamic year
-   - "Licensed & Insured" badge at bottom
-
-Run `npm run build` — zero errors. Do NOT build any pages yet.
+Run `npm run build` — zero errors.
 ```
 
 ---
 
-## Phase 2 — Data Files
+## Phase 3 — Portfolio Page
 
 ### What to do
-Create all the content data in `/lib/` files so page components stay clean.
+Build a filterable project gallery showcasing all 8 projects with large photo cards.
 
 ### Agent Prompt
 ```
-READ .cursorrules. Phase 2: Create data files in /lib/ directory.
+READ .cursorrules before starting. Phase 3: Portfolio page.
 
-1. lib/services.js — Export an array of 6 service objects:
-   [
-     { slug: "lawn-care", title: "Lawn Care & Maintenance", shortDesc: "Weekly mowing, edging, fertilization, and weed control to keep your lawn green all season.", icon: "Leaf", image: null },
-     { slug: "hardscaping", title: "Hardscaping & Patios", shortDesc: "Interlocking stone patios, retaining walls, walkways, and outdoor living spaces built to last.", icon: "Fence", image: null },
-     { slug: "garden-design", title: "Garden Design & Planting", shortDesc: "Custom garden beds, native plantings, and seasonal color designed by our landscape team.", icon: "Tree", image: null },
-     { slug: "seasonal-cleanup", title: "Seasonal Cleanup", shortDesc: "Spring and fall cleanups — leaf removal, bed preparation, and property detailing.", icon: "Snowflake", image: null },
-     { slug: "irrigation-systems", title: "Irrigation Systems", shortDesc: "Sprinkler installation, repair, and winterization to protect your investment year-round.", icon: "Droplet", image: null },
-     { slug: "landscape-lighting", title: "Landscape Lighting", shortDesc: "Low-voltage path lights, accent uplighting, and deck lighting for safety and ambiance.", icon: "LampFloor", image: null }
-   ]
+Create app/portfolio/page.js ("use client" — needs filter state):
 
-2. lib/projects.js — Export an array of 8 portfolio project objects:
-   Each has: { id, title, category (one of: "Patio", "Garden", "Full Landscape", "Lighting", "Lawn"), location, description (2 sentences), image: null, featured: bool }
-   Make 3 of them featured:true. Use realistic Newmarket/Aurora/Bradford addresses (just city names). Write compelling but short descriptions.
+SECTION 1 — HeroSub
+- title="Our Work", subtitle="A look at landscape transformations across York Region.", label="Portfolio", image={photos.hero.portfolio}
 
-3. lib/testimonials.js — Export 6 review objects:
-   { name, location, service, text (1-2 sentences, natural voice), rating: 5 }
-   Spread across services. Real-sounding names. Mention specific details (not generic).
+SECTION 2 — Filter Bar + Project Grid
+- Import projects from @/lib/projects and photos from @/lib/photos
+- Filter bar: horizontal row of buttons
+  Categories: "All", "Hardscaping", "Full Landscape", "Garden", "Lawn", "Irrigation", "Lighting"
+  Active filter: btn-primary style (py-2 px-5 text-sm)
+  Inactive: bg-background-alt border border-border text-text-secondary py-2 px-5 text-sm rounded-[10px] hover:border-text-muted transition
+  Use useState for active filter. "All" selected by default.
+- Project grid: grid-cols-1 md:grid-cols-2 gap-6
+  - Taller cards than homepage: h-96 (384px)
+  - Each card: relative, overflow-hidden, rounded-2xl
+  - Background: <Image src={photos.projects[index]} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+  - Gradient overlay: bg-gradient-to-t from-primary-dark/80 via-primary-dark/20 to-transparent
+  - Bottom content (absolute, p-8): h3 title (font-heading text-2xl text-white), category + location (text-sm text-text-muted-dark), 2-line description (text-sm text-text-on-dark mt-2)
+  - card-lift hover
+- Filter: when a category is selected, show only matching projects. "All" shows everything.
+- Use Framer Motion AnimatePresence for smooth filter transitions:
+  - Wrap grid items in <motion.div layout> with fade in/out
+  - layoutId={project.id} for smooth reflow
 
-4. lib/team.js — Export 3 team member objects:
-   { name, role, bio (2 sentences), image: null }
-   Roles: Owner/Lead Designer, Operations Manager, Senior Installer
+SECTION 3 — CTA
+- Import and render CtaSection
 
-5. lib/locations.js — Export 3 location objects for Newmarket, Aurora, Bradford:
-   { slug, city, title, metaTitle, metaDescription, intro (2 paragraphs about serving that area), neighborhoods: string[] (3-4 local neighborhood/area names) }
+PAGE METADATA (set at top, outside the client component — OR use generateMetadata):
+Since the page is "use client", move metadata to a separate layout.js in app/portfolio/
+OR render the filter section as a separate client component and keep page.js as server component.
 
-6. lib/blog-posts.js — Export 3 blog post objects:
-   { slug, title, date, excerpt, readTime, body: string[] (4 paragraphs each) }
-   Topics: "5 Signs Your Lawn Needs Professional Help", "Hardscaping Ideas That Add Value to Your Home", "How to Prepare Your Garden for Ontario Winters"
+RECOMMENDED APPROACH: Keep page.js as a SERVER component. Create a client component
+components/sections/PortfolioGrid.jsx for the filter + grid logic. Import it into page.js.
 
-7. lib/metadata.js — Export helper:
-   export const siteConfig = { name: "Maple Grounds Co.", phone: "(905) 555-0234", email: "hello@maplegrounds.ca", city: "Newmarket", region: "York Region, ON" }
+page.js structure:
+- export metadata
+- HeroSub (server)
+- PortfolioGrid (client — filter state)
+- CtaSection (client)
 
-Run `npm run build` — zero errors. Data files only, no page changes.
+Run `npm run build` — zero errors.
 ```
 
 ---
 
-## Phase 3 — Homepage
+## Phase 4 — About Page
 
 ### What to do
-Build the full homepage with all sections. This is the most important page — it sets the visual bar.
+Build the about page: company story with photo, team section, values/stats, and CTA.
 
 ### Agent Prompt
 ```
-READ .cursorrules. Phase 3: Build the homepage at app/page.js.
+READ .cursorrules before starting. Phase 4: About page.
 
-The homepage has 6 sections. Build each as a component in components/sections/:
+TASK 1: Create lib/team.js:
 
-SECTION 1 — HeroHome.jsx
-- Full viewport height (min-h-[85vh]) with .img-placeholder background
-- Dark gradient overlay: linear-gradient(to bottom, rgba(11,41,32,0.3) 0%, rgba(11,41,32,0.85) 100%)
-- Content centered-left on desktop, centered on mobile
-- Eyebrow: SectionLabel with "Newmarket's Premier Landscaping"
-- H1 (font-heading text-5xl md:text-6xl lg:text-[68px] text-white leading-tight):
-  "Your Property, Our <span className="text-accent">Craft</span>."
-- Subtitle: "Professional landscaping for homeowners who care about curb appeal. Serving York Region since 2012."
-- Two buttons side by side:
-  - Primary: "Get a Free Estimate" with ArrowRight icon (btn-primary)
-  - Secondary: "Call (905) 555-0234" with Phone icon (btn-secondary, text-white border-white/25)
-- Trust row at bottom of hero: 3 small badges in a row — "15+ Years", "Licensed & Insured", "500+ Projects"
-  These use Badge component with circular icon + text, semi-transparent white bg
-- Use Framer Motion: h1 fades in (delay 0.1), subtitle (delay 0.2), buttons (delay 0.3), badges (delay 0.5)
+export const team = [
+  {
+    name: "Marcus Reid",
+    role: "Owner & Lead Designer",
+    bio: "Founded Maple Grounds in 2012 with a pickup truck and a passion for outdoor spaces. Marcus personally oversees every major project from design to final walkthrough.",
+  },
+  {
+    name: "Sarah Nguyen",
+    role: "Operations Manager",
+    bio: "Keeps our crews running on schedule and our clients in the loop. Sarah is the reason your project finishes on time and on budget.",
+  },
+  {
+    name: "James Kowalski",
+    role: "Senior Installer",
+    bio: "15 years of hardscaping experience. If it involves stone, pavers, or retaining walls, James is the person you want on your property.",
+  },
+];
 
-SECTION 2 — ServicesGrid.jsx
-- Light bg (default)
-- SectionLabel: "What We Do"
-- H2: "Landscaping Services"
-- Subtitle: "From weekly lawn care to full backyard transformations."
-- Import services from @/lib/services
-- BENTO GRID (not uniform 3-col!):
-  - Row 1: one large card (col-span-2) + one regular
-  - Row 2: one regular + one large card (col-span-2)
-  - On mobile: single column, all same size
-- Each card: ServiceCard component (see below)
-- Build components/cards/ServiceCard.jsx:
-  - Image area top (h-[180px] .img-placeholder with gradient overlay)
-  - Icon floating on the image area (bottom-left, circular bg, accent-colored icon)
-  - Content area: h3 title, short description, "Learn more" link with arrow-nudge
-  - Left accent border (4px border-l-accent)
-  - shadow-card, rounded-2xl, card-lift on hover
-  - Wraps in a Link to /services/[slug]
+TASK 2: Create components/cards/TeamCard.jsx:
+- Import Image from "next/image"
+- Props: { member, image }
+- Photo area: relative h-72 w-full overflow-hidden rounded-2xl
+  - If image: <Image src={image} alt={member.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 33vw" />
+  - Else: img-placeholder with Camera icon
+- Below photo: mt-4
+  - Name: font-heading text-xl text-text
+  - Role: font-body text-sm text-accent font-medium
+  - Bio: mt-2 font-body text-sm text-text-secondary leading-relaxed
 
-SECTION 3 — ProjectShowcase.jsx
-- Dark bg (primary-dark)
-- SectionLabel: "Our Work" (on dark, use accent bg/text)
-- H2: "Recent Projects" (text-white)
-- Show 3 featured projects from @/lib/projects
-- Build components/cards/ProjectCard.jsx:
-  - Full image card (h-[320px]) with .img-placeholder
-  - Gradient overlay from bottom (transparent → primary-dark 80%)
-  - Text at bottom: project title (text-white font-heading text-xl), location + category in small text
-  - On hover: overlay lightens slightly, card lifts
-  - rounded-2xl, shadow-image, overflow-hidden
-- Grid: 3 columns on desktop, 1 on mobile
-- Below grid: centered link "View All Projects →" as btn-secondary
+TASK 3: Create app/about/page.js with these sections:
 
-SECTION 4 — WhyUs.jsx
-- Light bg, two-column layout (text left, visual right)
-- Left: SectionLabel "Why Maple Grounds", H2 "Why Homeowners Choose Us", paragraph
-- Right: 4 numbered reasons in a list
-  - Each number: circular accent bg (w-10 h-10 rounded-full bg-accent text-primary-dark font-bold)
-  - Title + short description
-  - Separated by subtle borders
-- Use Framer Motion stagger on the 4 items (fade-in-up, 0.1s apart)
+SECTION 1 — HeroSub
+- title="About Maple Grounds Co.", subtitle="York Region's trusted landscaping partner since 2012.", label="Our Story", image={photos.hero.about}
 
-SECTION 5 — TestimonialsSection.jsx
-- Slightly different bg (bg-alt)
-- SectionLabel: "Reviews", H2: "What Our Clients Say"
-- 3 testimonial cards in a row
-- Build components/cards/TestimonialCard.jsx:
-  - White bg, rounded-2xl, shadow-card, card-lift
-  - Decorative quote mark (font-heading text-6xl text-accent/10, absolute top-right)
-  - Star icons (filled, accent color)
-  - Quote text (italic)
-  - Author: border-t separator, avatar circle with initials, name + location
-- Use Framer Motion stagger on cards
+SECTION 2 — Story Section (light bg)
+- Two-column layout: lg:grid-cols-2 gap-12 items-center
+- Left column: text content
+  - SectionLabel: "Who We Are"
+  - H2: "Built on Reputation, Grown by Referrals"
+  - Two paragraphs of company story (font-body text-base text-text-secondary leading-relaxed):
+    P1: "Maple Grounds started in 2012 when Marcus Reid left a corporate desk job to pursue what he loved — transforming outdoor spaces. What began as a one-man operation with a borrowed trailer has grown into York Region's go-to landscaping team."
+    P2: "Today, we serve homeowners across Newmarket, Aurora, and Bradford with a simple promise: show up on time, communicate clearly, and leave your property looking better than you imagined. Eighty percent of our work comes from referrals — and we intend to keep it that way."
+- Right column: large photo
+  - relative h-[400px] md:h-[500px] overflow-hidden rounded-2xl shadow-image
+  - <Image src={photos.hero.about} fill className="object-cover" sizes="50vw" />
 
-SECTION 6 — CtaSection.jsx (reusable — used on multiple pages)
-- Dark bg with .img-placeholder pattern
-- Centered text: H2 "Ready to Transform Your Property?", subtitle
-- Primary CTA button + phone number with icon
-- Small trust badge: Shield icon + "Licensed & Insured"
-- Use Framer Motion fade-in
+SECTION 3 — Stats Strip (bg-background-alt)
+- 4 stats in a horizontal row (grid-cols-2 md:grid-cols-4 gap-8)
+- Each stat:
+  - Number: font-heading text-4xl text-accent (e.g., "15+", "500+", "7", "4.9")
+  - Label: font-body text-sm text-text-secondary mt-1 (e.g., "Years", "Projects", "Areas Served", "Avg Rating")
+- Use Framer Motion fade-in-up with stagger
 
-HOMEPAGE page.js:
-- Import all 6 section components
-- Render them in order
-- Add metadata export: title + description for SEO
-- ZERO data logic in page.js — all data lives in section components importing from /lib/
+SECTION 4 — Values (dark section)
+- bg-primary-dark
+- SectionLabel (dark variant): "Our Values"
+- H2: "What Drives Us" (text-white)
+- 3 value cards in grid-cols-1 md:grid-cols-3 gap-6
+  Each card: bg-white/5 border border-white/10 rounded-2xl p-8
+  - Icon: lucide icon in text-accent size-8 (Clock = "Reliability", DollarSign = "Transparent Pricing", Shield = "Quality Guaranteed")
+  - H3: font-heading text-xl text-white mt-4
+  - P: text-text-muted-dark text-sm leading-relaxed mt-2
+  - Short description for each value
+
+SECTION 5 — Team Section (light bg)
+- SectionLabel: "Our Team"
+- H2: "The People Behind the Work"
+- 3 TeamCards in grid-cols-1 md:grid-cols-3 gap-8
+- Import photos.team array for images
+
+SECTION 6 — CTA
+- CtaSection component
+
+METADATA:
+export const metadata = {
+  title: "About Us | Maple Grounds Co.",
+  description: "Meet the team behind York Region's most trusted landscaping company. Serving Newmarket, Aurora, and Bradford since 2012.",
+};
 
 Run `npm run build` — zero errors.
 ```
 
 ---
 
-## Phase 4 — Services Pages
+## Phase 5 — Contact Page
+
+### What to do
+Build the contact page with a form and business info card.
 
 ### Agent Prompt
 ```
-READ .cursorrules. Phase 4: Build the services hub and 6 detail pages.
+READ .cursorrules before starting. Phase 5: Contact page.
 
-FILE 1: app/services/page.js
-- Hero component (reusable — build components/sections/HeroSub.jsx):
-  - Shorter than homepage hero (py-20 md:py-28)
-  - .img-placeholder bg with dark gradient overlay
-  - clip-path angled bottom edge: polygon(0 0, 100% 0, 100% 92%, 0 100%)
-  - H1 + optional subtitle, centered
-- Services grid: all 6 services from @/lib/services, same ServiceCard from Phase 3
-  - Use 3-column grid here (not bento — save bento for homepage)
-- "How It Works" section (dark bg):
-  - 3 steps: "1. Book a Consultation" / "2. We Design & Plan" / "3. We Build It"
-  - Numbers in circular accent badges (w-12 h-12 rounded-full bg-accent font-heading font-bold text-lg)
-- FAQ section using shadcn Accordion component (style to match: accent left-border on open items, ChevronDown icon rotates)
-  - 6 landscaping FAQs
-- CTA section (reuse CtaSection from Phase 3)
+Create app/contact/page.js:
 
-FILE 2-7: app/services/[slug]/page.js (dynamic route)
-- Uses generateStaticParams() to pre-render all 6 slugs
-- Gets service data from @/lib/services by matching params.slug
-- Layout for each:
-  1. HeroSub with service title
-  2. "What's Included" section: left = description paragraph, right = checklist with IconCheck items
-  3. "How We Handle It" section (dark bg): 3 steps with circular numbered badges (content varies per service — define step data in lib/services.js for each)
-  4. Transparent pricing blurb (centered, short paragraph)
-  5. Related services (3 cards, filtered to exclude current service)
-  6. CtaSection
+SECTION 1 — HeroSub
+- title="Get a Free Estimate", subtitle="Tell us about your project and we'll get back to you within 24 hours.", label="Contact Us", image={photos.hero.contact}
 
-Add to lib/services.js: expand each service object to include:
-  - longDesc: 2-3 sentence description
-  - checklist: string[] (6 items)
-  - steps: [{ title, desc }] (3 steps)
-  - metaTitle, metaDescription
+SECTION 2 — Form + Info (light bg)
+- Two-column layout: lg:grid-cols-5 gap-12
+- Left column (lg:col-span-3): Contact form
+  Create components/sections/ContactForm.jsx ("use client"):
+  - H2: "Send Us a Message" (font-heading text-2xl text-text)
+  - Form with fields:
+    - Row 1 (2-col grid): Name input + Phone input
+    - Row 2: Email input (full width)
+    - Row 3: Service select dropdown (6 services from @/lib/services)
+    - Row 4: Message textarea (4 rows)
+    - Row 5: Submit button (btn-primary, full width, "Send Message" + ArrowRight icon)
+  - Input styling (same as homepage hero form):
+    w-full rounded-xl border border-border bg-white px-4 py-3 font-body text-sm text-text
+    placeholder:text-text-muted outline-none transition-all
+    focus:border-accent focus:ring-2 focus:ring-accent/20
+  - Select: same styling
+  - Textarea: same styling, min-h-[120px] resize-none
+  - Success state: green box with CheckCircle icon + "Thank you! We'll be in touch within 24 hours."
+  - Form handler: POST to process.env.NEXT_PUBLIC_GHL_WEBHOOK (or just setState for demo)
+
+- Right column (lg:col-span-2): Info card
+  - bg-white rounded-2xl shadow-card p-8
+  - H3: "Contact Info" (font-heading text-xl text-text)
+  - Contact items (space-y-6, mt-6):
+    - Phone: Phone icon (text-accent) + "(905) 555-0234" as tel: link, font-semibold text-lg
+    - Email: Mail icon (text-accent) + "hello@maplegrounds.ca" as mailto: link
+    - Hours: Clock icon (text-accent) + "Mon–Fri 7am–6pm / Sat 8am–4pm"
+    - Location: MapPin icon (text-accent) + "Serving Newmarket, Aurora, Bradford & surrounding areas"
+  - Below contact items (mt-8):
+    - Small trust row: Shield icon + "Licensed & Insured in Ontario" (text-sm text-text-muted)
+
+SECTION 3 — Map Placeholder (bg-background-alt)
+- Full-width section with max-w-content
+- Rounded-2xl overflow-hidden, h-[300px] md:h-[400px]
+- Content: bg-primary-dark/5 with centered text "Interactive Map Coming Soon" + MapPin icon
+  (This is where a Google Maps embed would go later)
+
+SECTION 4 — CTA
+- CtaSection component
+
+METADATA:
+export const metadata = {
+  title: "Contact Us | Maple Grounds Co.",
+  description: "Get a free landscaping estimate. Call (905) 555-0234 or fill out our form. Serving Newmarket, Aurora, Bradford.",
+};
 
 Run `npm run build` — zero errors.
 ```
 
 ---
 
-## Phase 5 — Portfolio Page
+## Phase 6 — Final Polish
 
 ### Agent Prompt
 ```
-READ .cursorrules. Phase 5: Build the portfolio page.
+READ .cursorrules before starting. Phase 6: Final polish pass.
 
-app/portfolio/page.js:
-- HeroSub: "Our Work"
-- Filter bar: horizontal row of category buttons ("All", "Patio", "Garden", "Full Landscape", "Lighting", "Lawn")
-  - "use client" for filter state
-  - Active filter: btn-primary style (smaller). Inactive: btn-secondary style (smaller).
-- Project grid: 2 columns on desktop, 1 on mobile
-  - Use ProjectCard from Phase 3
-  - Cards should be taller here (h-[360px]) since this is the gallery page
-  - Filter animates cards in/out (Framer Motion AnimatePresence, fade + scale)
-- All 8 projects from @/lib/projects
-- CtaSection at bottom
+CHECKLIST — verify each item:
 
-Run `npm run build` — zero errors.
+1. PHOTOS: Every image area on every page uses a real Unsplash photo via next/image.
+   - Homepage hero, service cards, project cards, footer grid
+   - Sub-page heroes (services, portfolio, about, contact)
+   - About page story section, team cards
+   Check that no img-placeholder divs remain UNLESS there's truly no photo for that spot.
+
+2. RESPONSIVE: Open each page at 375px, 768px, and 1280px:
+   - Nav hamburger works, mobile menu opens/closes smoothly
+   - Hero text doesn't overflow at any width
+   - Card grids stack to single column on mobile
+   - Form inputs are full-width on mobile
+   - Footer columns stack on mobile
+   - No horizontal scroll at ANY breakpoint
+
+3. BUTTONS: Every CTA uses btn-primary or btn-secondary.
+   - ArrowRight icon inside primary buttons
+   - Phone icon inside call links
+   - One primary CTA per section maximum
+
+4. TYPOGRAPHY: Verify font-heading on all h1/h2/h3, font-body on all body text.
+   No stray font changes.
+
+5. SPACING: Consistent section padding (py-20 md:py-28), card gaps (gap-6),
+   content width (max-w-content).
+
+6. ACCESSIBILITY: aria-labels on icon-only buttons, alt text on all images,
+   form labels (even if visually hidden).
+
+7. APOSTROPHES: Search entire codebase for unescaped ' in JSX text.
+   Replace with &apos; — common in: "We'll", "don't", "you're", "it's", etc.
+
+8. ZERO EMOJI: Search for unicode emoji ranges. Remove any found.
+
+9. DATA: All content lives in /lib/ files. No inline data arrays in page files.
+
+10. METADATA: Every page has unique title + description export.
+
+Run `npm run build` — zero errors on all routes.
 ```
 
 ---
 
-## Phase 6 — About & Contact Pages
+## Verification Checklist (Run After Phase 6)
 
-### Agent Prompt
-```
-READ .cursorrules. Phase 6: Build About and Contact pages.
-
-FILE 1: app/about/page.js
-- HeroSub: "About Maple Grounds Co."
-- Story section: two columns — text left (2 paragraphs from lib), .img-placeholder right (team photo area, rounded-2xl shadow-image)
-- Stats strip (bg-alt): 4 stat cards in a row
-  - "15+/Years", "500+/Projects", "7/Areas Served", "4.9/Avg Rating"
-  - Each: white bg, shadow-card, card-lift, rounded-2xl
-  - Number in accent color, font-heading text-3xl
-- Values section: 3 value cards
-  - Icons: IconClock (Reliable), IconDollarSign (Fair Pricing), IconShield (Licensed)
-  - Card style: white bg, shadow-card, card-lift, border-l-4 border-l-accent
-- Team section: 3 team cards (components/cards/TeamCard.jsx)
-  - .img-placeholder for photo (square, rounded-2xl)
-  - Name, role, short bio below
-- CtaSection
-
-FILE 2: app/contact/page.js
-- HeroSub: "Get a Free Estimate"
-- Two-column layout: form (60%) + info card (40%)
-- Form: uses shadcn Input, Select, Textarea components
-  - Fields: name, phone, email, service (dropdown of 6 services), message
-  - Submit button: full-width btn-primary with ArrowRight
-  - Inputs: rounded-xl, focus ring-2 ring-accent/20
-- Info card: shadow-card rounded-2xl, no border
-  - Phone (large, with icon), email (with icon), hours (with clock icon)
-  - 24/7 emergency row highlighted: bg-accent/5 rounded px-3
-- Form handler: POST to process.env.NEXT_PUBLIC_GHL_WEBHOOK (same as before)
-- Success: green box with IconCheck
-- Error: red box with phone fallback
-
-Run `npm run build` — zero errors.
-```
-
----
-
-## Phase 7 — Location Pages
-
-### Agent Prompt
-```
-READ .cursorrules. Phase 7: Build 3 location pages.
-
-app/locations/[slug]/page.js (dynamic route)
-- generateStaticParams for: newmarket, aurora, bradford
-- Pull data from @/lib/locations by matching slug
-
-Layout per page:
-1. HeroSub with city-specific title ("Landscaping in Newmarket, ON")
-2. Intro section: max-w-[720px] centered, 2 paragraphs about serving that area
-3. Services checklist: 6 items with IconCheck, 3-column grid
-4. "Why Choose Local" section (dark bg): paragraph about local advantage
-5. 2 testimonials filtered by that location (from @/lib/testimonials — add location field if missing)
-6. Map placeholder: .img-placeholder with "[City] Service Area" centered text, rounded-2xl
-7. CtaSection with city name: "Need Landscaping in [City]?"
-
-Make sure phone numbers are correct: (905) 555-0234 everywhere.
-Escape all apostrophes in JSX text with &apos;
-
-Run `npm run build` — zero errors.
-```
-
----
-
-## Phase 8 — Blog Pages
-
-### Agent Prompt
-```
-READ .cursorrules. Phase 8: Build blog index and blog post template.
-
-FILE 1: app/blog/page.js
-- HeroSub: "Landscaping Tips & Guides"
-- 3 blog cards in a grid (from @/lib/blog-posts)
-- Blog card design:
-  - .img-placeholder top area (h-[200px], rounded-t-2xl)
-  - Content area: date, h2 title, excerpt, "Read more" with arrow-nudge
-  - shadow-card, rounded-2xl, card-lift
-- CtaSection
-
-FILE 2: app/blog/[slug]/page.js
-- generateMetadata from blog post data
-- Back link with rotated ArrowRight icon
-- Article: max-w-[720px], h1, date + read time, body paragraphs
-- Related posts at bottom: 2 cards, shadow-card rounded-2xl
-- CtaSection
-
-Escape all apostrophes in JSX text content with &apos;
-
-Run `npm run build` — zero errors.
-```
-
----
-
-## Phase 9 — Polish & Animation Pass
-
-### Agent Prompt
-```
-READ .cursorrules. Phase 9: Final polish pass across the entire site.
-
-TASKS:
-1. ANIMATION: Add Framer Motion scroll-triggered fade-in-up to every section:
-   - Wrap each section's inner content in a <motion.div> with:
-     initial={{ opacity: 0, y: 30 }}
-     whileInView={{ opacity: 1, y: 0 }}
-     viewport={{ once: true, margin: "-50px" }}
-     transition={{ duration: 0.5, ease: "easeOut" }}
-   - Stagger children on card grids (staggerChildren: 0.1)
-   - Do NOT animate Nav or Footer
-   - Create a reusable components/ui/FadeIn.jsx wrapper to avoid repeating motion props
-
-2. VERIFY all buttons:
-   - Every CTA uses btn-primary or btn-secondary from globals.css
-   - Every primary button has the gradient, multi-shadow, hover lift effect
-   - Test hover states actually work (transform + shadow change)
-
-3. VERIFY zero emoji in the entire codebase:
-   Run a search for unicode emoji ranges. Fix any found.
-
-4. VERIFY all image areas:
-   - Every placeholder uses .img-placeholder class
-   - No bare gray divs or bg-gray boxes
-   - Each placeholder has centered IconCamera + "Photo coming soon" text (muted)
-
-5. RESPONSIVE CHECK: Verify at 375px, 768px, 1280px:
-   - Nav hamburger works, menu slides in
-   - Hero text doesn't overflow
-   - Card grids stack properly
-   - Buttons are full-width on mobile where appropriate
-   - No horizontal scroll at any breakpoint
-
-6. ACCESSIBILITY: Add aria-labels to icon-only buttons, ensure form labels, check color contrast.
-
-7. Run `npm run build` — zero errors.
-8. Run the dev server and visually verify the homepage top-to-bottom.
-```
-
----
-
-## Verification Checklist (Run After Phase 9)
-
-- [ ] `npm run build` — zero errors
-- [ ] Zero emoji characters in entire codebase
-- [ ] All buttons use btn-primary/btn-secondary (gradient + shadow + hover lift)
-- [ ] Hero is min-h-[85vh] with dark overlay on img-placeholder
-- [ ] Services grid uses bento layout on homepage
-- [ ] All cards have shadow + hover lift
-- [ ] All image placeholders use .img-placeholder (not gray)
-- [ ] Nav shows shadow on scroll
-- [ ] Mobile menu slides (not instant appear)
+- [ ] `npm run build` — zero errors, all routes generate
+- [ ] Every image area has a real Unsplash photo (check each page visually)
+- [ ] Zero emoji characters in codebase
+- [ ] All buttons use btn-primary / btn-secondary
+- [ ] Phone number (905) 555-0234 on every page with a CTA
+- [ ] All apostrophes escaped with `&apos;`
+- [ ] Nav shadow appears on scroll
+- [ ] Mobile menu works on all pages
 - [ ] Framer Motion fade-in on all sections
-- [ ] Every page has metadata export
-- [ ] Phone number is (905) 555-0234 everywhere
-- [ ] All apostrophes in JSX text escaped with &apos;
+- [ ] Every page has unique metadata
 - [ ] No file over 200 lines (components) / 300 lines (pages)
-- [ ] All data lives in /lib/ files, not inline in pages
+- [ ] All data in /lib/ files
+- [ ] Responsive at 375px / 768px / 1280px — no horizontal scroll

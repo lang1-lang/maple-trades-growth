@@ -1,109 +1,135 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-body {
-  color: #1a1a1a;
-  background: #f8f7f4;
+.card-lift {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.1);
 }
 
-.card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-.card-lift:hover { transform: translateY(-4px); }
-
-.arrow-nudge { transition: transform 0.2s ease; display: inline-block; }
-.group:hover .arrow-nudge { transform: translateX(4px); }
+.arrow-nudge {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.group:hover .arrow-nudge {
+  transform: translateX(4px);
+}
 
 .img-placeholder {
-  background-color: #0f1923;
-  background-image:
-    linear-gradient(135deg, rgba(232,160,32,0.04) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(232,160,32,0.04) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(232,160,32,0.04) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(232,160,32,0.04) 25%, transparent 25%);
-  background-size: 20px 20px;
+  background-color: #0b2920;
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(200, 150, 62, 0.12) 0,
+    rgba(200, 150, 62, 0.12) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+/* Primary CTA — the "Get a Free Quote" button */
+.btn-primary {
+  background: linear-gradient(180deg, #d4a84a 0%, #c8963e 100%);
+  color: #1c1c1c;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  padding: 16px 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 4px 12px rgba(200, 150, 62, 0.25),
+    0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.25) inset,
+    0 8px 24px rgba(200, 150, 62, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.1);
+  filter: brightness(1.05);
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 2px 6px rgba(200, 150, 62, 0.15),
+    0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Secondary/outline button */
+.btn-secondary {
+  background: transparent;
+  color: currentColor;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: 2px solid currentColor;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 @layer base {
-  .theme {
-    --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
-  }
   :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
+    --background: #faf9f6;
+    --foreground: #1c1c1c;
+    --card: #ffffff;
+    --card-foreground: #1c1c1c;
+    --popover: #ffffff;
+    --popover-foreground: #1c1c1c;
+    --primary: #1b4332;
+    --primary-foreground: #faf9f6;
+    --secondary: #f0ede6;
+    --secondary-foreground: #1c1c1c;
+    --muted: #f0ede6;
+    --muted-foreground: #4a4a4a;
+    --accent: #f0ede6;
+    --accent-foreground: #1c1c1c;
+    --destructive: #b91c1c;
+    --border: #e2dfd6;
+    --input: #e2dfd6;
+    --ring: #1b4332;
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
   }
   .dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #0b2920;
+    --foreground: rgba(255, 255, 255, 0.92);
+    --card: #1b4332;
+    --card-foreground: rgba(255, 255, 255, 0.92);
+    --popover: #1b4332;
+    --popover-foreground: rgba(255, 255, 255, 0.92);
+    --primary: #faf9f6;
+    --primary-foreground: #1b4332;
+    --secondary: #2d6a4f;
+    --secondary-foreground: rgba(255, 255, 255, 0.92);
+    --muted: #2d6a4f;
+    --muted-foreground: rgba(255, 255, 255, 0.55);
+    --accent: #2d6a4f;
+    --accent-foreground: rgba(255, 255, 255, 0.92);
+    --destructive: #f87171;
+    --border: rgba(255, 255, 255, 0.1);
+    --input: rgba(255, 255, 255, 0.15);
+    --ring: rgba(255, 255, 255, 0.55);
   }
   * {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    color: #1c1c1c;
+    background: #faf9f6;
   }
   html {
-    @apply font-sans;
+    @apply font-body;
   }
 }
