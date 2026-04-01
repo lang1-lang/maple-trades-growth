@@ -1,14 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, Shield, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/metadata";
+import { photos } from "@/lib/photos";
 
 export default function CtaSection() {
   return (
-    <section className="relative py-20 md:py-28">
-      <div className="absolute inset-0 img-placeholder" aria-hidden />
+    <section className="relative min-h-[280px] overflow-hidden py-20 md:py-28">
+      <Image
+        src={photos.cta}
+        alt=""
+        fill
+        className="object-cover"
+        sizes="100vw"
+      />
       <div className="absolute inset-0 bg-primary-dark/90" aria-hidden />
 
       <motion.div

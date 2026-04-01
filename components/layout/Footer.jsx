@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Leaf, Phone, Mail, Clock } from "lucide-react";
 import { siteConfig } from "@/lib/metadata";
+import { photos } from "@/lib/photos";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -83,12 +85,16 @@ export default function Footer() {
               Our Work
             </h4>
             <div className="mt-4 grid grid-cols-3 gap-2">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="aspect-square rounded-lg img-placeholder"
-                  aria-label="Project photo"
-                />
+              {photos.footer.map((photo, i) => (
+                <div key={i} className="relative aspect-square overflow-hidden rounded-lg">
+                  <Image
+                    src={photo}
+                    alt=""
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100px, 150px"
+                  />
+                </div>
               ))}
             </div>
           </div>

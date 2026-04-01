@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { photos } from "@/lib/photos";
 
 export default function ProjectCard({ project, className }) {
   return (
@@ -11,12 +13,23 @@ export default function ProjectCard({ project, className }) {
         className
       )}
     >
-      {/* Image placeholder */}
-      <div className="absolute inset-0 flex items-center justify-center img-placeholder">
-        <div className="flex flex-col items-center gap-2 text-white/20">
-          <Camera className="size-10" aria-hidden />
-          <span className="font-body text-xs">Photo coming soon</span>
-        </div>
+      <div className="absolute inset-0">
+        {photos.projects[project.id - 1] ? (
+          <Image
+            src={photos.projects[project.id - 1]}
+            alt={project.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center img-placeholder">
+            <div className="flex flex-col items-center gap-2 text-white/20">
+              <Camera className="size-10" aria-hidden />
+              <span className="font-body text-xs">Photo coming soon</span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Gradient overlay */}

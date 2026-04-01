@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Leaf,
   Hammer,
@@ -10,6 +11,7 @@ import {
   Camera,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { photos } from "@/lib/photos";
 
 const iconMap = { Leaf, Hammer, Flower2, Snowflake, Droplets, Sun };
 
@@ -24,12 +26,23 @@ export default function ServiceCard({ service, className }) {
         className
       )}
     >
-      {/* Image placeholder */}
-      <div className="relative flex h-48 items-center justify-center img-placeholder">
-        <div className="flex flex-col items-center gap-2 text-white/30">
-          <Camera className="size-8" aria-hidden />
-          <span className="font-body text-xs">Photo coming soon</span>
-        </div>
+      <div className="relative h-48 overflow-hidden">
+        {photos.services[service.slug] ? (
+          <Image
+            src={photos.services[service.slug]}
+            alt={service.title}
+            fill
+            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center img-placeholder">
+            <div className="flex flex-col items-center gap-2 text-white/30">
+              <Camera className="size-8" aria-hidden />
+              <span className="font-body text-xs">Photo coming soon</span>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Content */}

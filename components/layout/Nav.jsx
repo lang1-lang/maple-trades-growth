@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Leaf, Menu, X, Phone } from "lucide-react";
+import { Leaf, Menu, X, Phone, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/lib/metadata";
 import { cn } from "@/lib/utils";
 
@@ -62,8 +62,12 @@ export default function Nav() {
             <Phone className="size-4" aria-hidden />
             {siteConfig.phone}
           </Link>
-          <Link href="/contact" className="btn-primary py-3 px-6 text-sm">
+          <Link
+            href="/contact"
+            className="btn-primary inline-flex items-center gap-2 py-3 px-6 text-sm"
+          >
             Free Estimate
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
 
@@ -104,10 +108,11 @@ export default function Nav() {
           </Link>
           <Link
             href="/contact"
-            className="btn-primary mt-2 py-3 px-6 text-center text-sm"
+            className="btn-primary mt-2 inline-flex items-center justify-center gap-2 py-3 px-6 text-sm"
             onClick={() => setMobileOpen(false)}
           >
             Free Estimate
+            <ArrowRight className="size-4" aria-hidden />
           </Link>
         </div>
       </div>

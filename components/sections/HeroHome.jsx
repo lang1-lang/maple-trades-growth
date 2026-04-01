@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Star, ArrowRight, CheckCircle } from "lucide-react";
 import { siteConfig } from "@/lib/metadata";
 import { services } from "@/lib/services";
+import { photos } from "@/lib/photos";
 import SectionLabel from "@/components/ui/SectionLabel";
 
 const fadeUp = {
@@ -28,7 +30,14 @@ export default function HeroHome() {
 
   return (
     <section className="relative bg-primary-dark">
-      <div className="absolute inset-0 img-placeholder" aria-hidden />
+      <Image
+        src={photos.hero.home}
+        alt=""
+        fill
+        className="object-cover"
+        sizes="100vw"
+        priority
+      />
       <div
         className="absolute inset-0 bg-gradient-to-r from-primary-dark/95 via-primary-dark/80 to-primary-dark/60"
         aria-hidden
